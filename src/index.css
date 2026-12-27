@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --text-primary: #1C1917;
+  --accent-color: #9A7B3E;
+  --font-display: 'Amiri', 'Cormorant Garamond', serif;
+  --font-body: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+}
+
+html,
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  header,
+  footer,
+  aside,
+  nav,
+  button {
+    display: none !important;
+  }
+}

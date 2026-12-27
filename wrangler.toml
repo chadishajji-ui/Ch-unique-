@@ -1,0 +1,38 @@
+name = "ch-unique-store"
+main = "cloudflare/worker.ts"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Cloudflare D1 (Single Source of Truth)
+[[d1_databases]]
+binding = "DB"
+database_name = "ch-unique-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "cloudflare/migrations"
+
+# Cloudflare R2 (Product Images & Private Media)
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "ch-unique-media"
+
+# Cloudflare KV (Edge Metadata / Fallback Config)
+[[kv_namespaces]]
+binding = "KV_CACHE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[vars]
+APP_URL = "https://chunique.pages.dev"
+ENVIRONMENT = "production"
+
+# Secrets to configure via `wrangler secret put`:
+# - JWT_SECRET
+# - ENCRYPTION_KEY
+# - MEDIA_SIGNING_SECRET
+# - UPSTASH_REDIS_REST_URL
+# - UPSTASH_REDIS_REST_TOKEN
+# - TURNSTILE_SECRET_KEY

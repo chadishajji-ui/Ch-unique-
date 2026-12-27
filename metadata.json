@@ -1,0 +1,8 @@
+{
+  "name": "Ch Unique — Antiques & Curated Gifts",
+  "description": "Bilingual Arabic/English luxury antiques and gifts boutique (Ch Unique) with WhatsApp & Whish Money checkout, No-Code CMS admin dashboard, Redis caching, and Cloudflare-ready PWA architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
